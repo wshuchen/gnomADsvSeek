@@ -523,13 +523,20 @@ server <- function(input, output, session) {
         ax <- GenomeAxisTrack()
         output$gene_viz = renderPlot({plotTracks(list(ax, cnv_track))})
         if (input$by_what == "gene") { 
-            output$cnv_info = renderTable({cnv_info},
-                                       striped = TRUE, hover = TRUE, 
-                                       bordered = TRUE, align = "c", digit = 1)
+          output$cnv_info = renderTable({cnv_info},
+                                        striped = TRUE, hover = TRUE, 
+                                        bordered = TRUE, align = "c", digit = 1)
+          output$error = renderUI({
+            HTML(paste0(
+              "<span style = 'color: green;'>",
+              "CNV: exon ", cnv_info[1, 5], ", c.", cnv_info[1, 6], ", ", 
+              cnv_info[1, 7], "bp (", cnv_info[1, 8], "%)", ", ", 
+              cnv_info$frame, ".", "</span>"))
+          })
         } else {
-            output$cnv_info = renderTable({cnv_info},
-                                       striped = TRUE, hover = TRUE, 
-                                       bordered = TRUE, align = "c", digit = 0)
+          output$cnv_info = renderTable({cnv_info},
+                                        striped = TRUE, hover = TRUE, 
+                                        bordered = TRUE, align = "c", digit = 0)
         }
     })
     
